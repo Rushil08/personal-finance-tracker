@@ -1,0 +1,16 @@
+services:
+  portfolio:
+    build: .
+    container_name: portfolio
+    restart: unless-stopped
+    # Runs as your user so files in ./data stay owned by you.  Run `mkdir -p data` before the first start.
+    user: "${PUID:-1000}:${PGID:-1000}"
+    # Only listens on the server itself; `tailscale serve` publishes it to your tailnet.
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./data:/data
+    environment:
+      TZ: Asia/Kolkata
+      HOME: /tmp
+      REFRESH_HOURS: "6"
